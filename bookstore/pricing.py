@@ -1,7 +1,7 @@
 def discount_rate(subtotal, premium, coupon):
     if subtotal < 0:
         raise ValueError('negative subtotal')
-    if premium and subtotal > 10000:
+    if premium and subtotal >= 10000:
         return 15
     if premium:
         return 10
