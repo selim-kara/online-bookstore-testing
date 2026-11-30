@@ -27,7 +27,7 @@ class Bookstore:
 
     def cancel(self, order_id):
         order = self.orders[order_id]
-        if order['status'] == 'CANCELLED':
+        if order['status'] != 'PLACED':
             raise ValueError('invalid transition')
         self.stock[order['sku']] += order['quantity']
         order['status'] = 'CANCELLED'
