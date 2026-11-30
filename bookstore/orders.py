@@ -11,7 +11,7 @@ class Bookstore:
             raise ValueError('duplicate order')
         if sku not in self.stock or quantity <= 0 or unit_price <= 0:
             raise ValueError('invalid order')
-        if quantity >= self.stock[sku]:
+        if quantity > self.stock[sku]:
             raise ValueError('insufficient stock')
         total = order_total(quantity * unit_price, premium, coupon, express)
         self.stock[sku] -= quantity
