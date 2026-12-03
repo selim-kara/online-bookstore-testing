@@ -1,3 +1,4 @@
+
 """Run single-change mutants in disposable copies (never touches the repo)."""
 import argparse
 import csv
@@ -15,10 +16,11 @@ MUTANTS = [
     ('M04','pricing.py','return 500','return 600'),
     ('M05','pricing.py','subtotal - discount','subtotal + discount'),
     ('M06','orders.py','quantity > self.stock[sku]','quantity >= self.stock[sku]'),
-    ('M07','orders.py',"if order['status'] != 'PLACED':\n            raise ValueError('invalid transition')\n        self.stock","if order['status'] == 'CANCELLED':\n            raise ValueError('invalid transition')\n        self.stock"),
+    ('M07','orders.py',"if order['status'] != 'PLACED':\n            raise ValueError('invalid transition')\n        self.stock","if order['status'] != 'CANCELLED':\n            raise ValueError('invalid transition')\n        self.stock"),
     ('M08','orders.py','self.stock[sku] -= quantity','self.stock[sku] += quantity'),
     ('M09','orders.py','quantity * unit_price, premium, coupon, express','quantity * unit_price, premium, coupon, False'),
     ('M10','orders.py','quantity * unit_price, premium, coupon, express','quantity * unit_price, False, coupon, express'),
+    ('M11','orders.py','quantity * unit_price, premium, coupon, express','quantity * unit_price, premium, False, express'),
 ]
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = {
