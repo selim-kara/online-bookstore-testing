@@ -1,0 +1,37 @@
+Online Bookstore: requirement-to-test index
+Source: instructor's Online Bookstore student brief, section 4.
+Amounts are integer cents. Assumed input types are within the stated contract.
+
+P1 negative subtotal rejects; zero accepted:
+  test_negative_pricing_subtotal, test_negative_order_total, test_zero_subtotal (B01-02).
+P2 premium discount 10% below 10,000 and 15% at/above:
+  test_discount_decision_table (D1-D8), test_premium_discount_boundary (B04-06),
+  test_zero_subtotal, test_order_total_examples, test_place_forwards_pricing_flags.
+P3 non-premium coupon 5%, otherwise 0%; premium/coupon do not stack:
+  test_discount_decision_table (D1-D8), test_premium_discount_boundary,
+  test_zero_subtotal, test_order_total_examples.
+P4 free shipping at/above 15,000; otherwise premium 500, express 1500,
+   standard 1000; premium takes precedence:
+  test_shipping_decisions_and_boundaries (S1-S8; B07-09), test_standard_shipping,
+  test_zero_subtotal, test_order_total_examples, test_place_forwards_pricing_flags.
+P5 total uses floor discount and shipping eligibility on original subtotal:
+  test_order_total_examples (B03, B17-B19), test_zero_subtotal,
+  test_negative_order_total, test_valid_order_reserves_stock_and_stores_total,
+  test_place_forwards_pricing_flags.
+O1 unique ID, known SKU, positive quantity and price, sufficient stock;
+   exact stock accepted; failed placement changes nothing:
+  test_valid_order_reserves_stock_and_stores_total (B11),
+  test_smallest_valid_order (B14, B16), test_invalid_order_preserves_all_state
+  (B10, B12, B15), test_duplicate_id_preserves_all_state, test_out_of_stock_rejection (B13).
+O2 valid placement reserves stock, stores and returns total, enters PLACED:
+  test_order_reduces_stock, test_valid_order_reserves_stock_and_stores_total,
+  test_smallest_valid_order, test_valid_transition, test_constructor_copies_initial_stock,
+  test_place_forwards_pricing_flags.
+O3 shipping PLACED -> SHIPPED without stock changes:
+  test_valid_transition (ST2), test_terminal_transition_preserves_all_state (ST4-ST7).
+O4 cancellation PLACED -> CANCELLED restores stock exactly once:
+  test_valid_transition (ST3), test_terminal_transition_preserves_all_state (ST4-ST7).
+O5 terminal states reject both transitions with no changes:
+  test_terminal_transition_preserves_all_state (ST4-ST7).
+O6 unknown ship/cancel IDs raise KeyError with no changes:
+  test_unknown_order_preserves_all_state (ST8-ST9).
